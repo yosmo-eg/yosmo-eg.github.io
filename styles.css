@@ -69,12 +69,13 @@ h1 .mark,h2 .mark{position:relative;display:inline-block}
 
 /* hero */
 .hero{padding-block:clamp(30px,5vw,56px) 0;text-align:center;overflow:hidden}
-.hero h1{font-size:var(--d1);line-height:1.28;max-width:16ch;margin:18px auto 0}
+.hero h1{font-size:clamp(44px,8.5vw,112px);line-height:1.5;letter-spacing:-3px;transform:rotate(-3deg);max-width:none;text-wrap:wrap;margin:10px auto 0}
+.hero h1 .mark svg{display:none}
 .hero .lead{margin:20px auto 0;max-width:56ch;text-align:center}
 .hero .btn-row{justify-content:center}
 .crowd{margin-top:clamp(26px,4vw,44px);line-height:0}
 .crowd svg{width:100%;height:clamp(96px,11vw,150px);display:block}
-.crowd use{stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.crowd use,.crowd svg>g{stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 
 /* strip */
 .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding-block:22px}
@@ -219,7 +220,7 @@ h1 .mark,h2 .mark{position:relative;display:inline-block}
   .nav-links::-webkit-scrollbar{display:none}
   .nav-links a{white-space:nowrap}
   .hero .btn-row .btn{width:100%}
-  .hero h1{max-width:100%}
+  .hero h1{max-width:100%;letter-spacing:-1px;transform:none;padding:0 12px;font-size:clamp(26px,8vw,44px)}
   .strip .wrap{grid-template-columns:1fr 1fr;gap:20px 16px;padding-block:20px}
   .strip-item{padding-inline:0}
   .strip-item + .strip-item{border-inline-start:0}
@@ -237,16 +238,5 @@ h1 .mark,h2 .mark{position:relative;display:inline-block}
   .fb{justify-content:flex-start}
 }
 
-/* crowd faces: living expressions */
-.crowd use{--d:0s;--s:4s}
-.ey{transform-box:fill-box;transform-origin:center;animation:blink var(--s) infinite var(--d)}
-.br{animation:brow calc(var(--s)*1.3) ease-in-out infinite var(--d)}
-.m1{animation:mo1 calc(var(--s)*2) steps(1,end) infinite var(--d)}
-.m2{opacity:0;animation:mo2 calc(var(--s)*2) steps(1,end) infinite var(--d)}
-.m3{opacity:0;animation:mo3 calc(var(--s)*2) steps(1,end) infinite var(--d)}
-@keyframes blink{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
-@keyframes brow{0%,60%,100%{transform:translateY(0)}72%,85%{transform:translateY(-3px)}}
-@keyframes mo1{0%,55%{opacity:1}55.01%,100%{opacity:0}}
-@keyframes mo2{0%,55%{opacity:0}55.01%,80%{opacity:1}80.01%,100%{opacity:0}}
-@keyframes mo3{0%,80%{opacity:0}80.01%,92%{opacity:1}92.01%,100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.ey,.br,.m1,.m2,.m3{animation:none}}
+/* crowd faces: expressions are driven by faces.js */
+.crowd .mo,.crowd .bl,.crowd .bq,.crowd .ey{stroke-linecap:round;stroke-linejoin:round}
