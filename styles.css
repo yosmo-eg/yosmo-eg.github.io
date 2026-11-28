@@ -236,3 +236,17 @@ h1 .mark,h2 .mark{position:relative;display:inline-block}
   .contact h2{max-width:100%}
   .fb{justify-content:flex-start}
 }
+
+/* crowd faces: living expressions */
+.crowd use{--d:0s;--s:4s}
+.ey{transform-box:fill-box;transform-origin:center;animation:blink var(--s) infinite var(--d)}
+.br{animation:brow calc(var(--s)*1.3) ease-in-out infinite var(--d)}
+.m1{animation:mo1 calc(var(--s)*2) steps(1,end) infinite var(--d)}
+.m2{opacity:0;animation:mo2 calc(var(--s)*2) steps(1,end) infinite var(--d)}
+.m3{opacity:0;animation:mo3 calc(var(--s)*2) steps(1,end) infinite var(--d)}
+@keyframes blink{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+@keyframes brow{0%,60%,100%{transform:translateY(0)}72%,85%{transform:translateY(-3px)}}
+@keyframes mo1{0%,55%{opacity:1}55.01%,100%{opacity:0}}
+@keyframes mo2{0%,55%{opacity:0}55.01%,80%{opacity:1}80.01%,100%{opacity:0}}
+@keyframes mo3{0%,80%{opacity:0}80.01%,92%{opacity:1}92.01%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ey,.br,.m1,.m2,.m3{animation:none}}
