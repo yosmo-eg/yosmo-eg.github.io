@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اطلب موقعك | Yosmo</title><meta name="description" content="اطلب موقعك من Yosmo من جوه الموقع نفسه: املأ نموذج الطلب وخد كود متابعة تشوف بيه حالة طلبك وتكلمنا في أي وقت."><meta property="og:title" content="اطلب موقعك | Yosmo"><meta property="og:description" content="املأ نموذج الطلب وخد كود متابعة تشوف بيه حالة طلبك وتكلمنا، كل ده جوه الموقع."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Marhey:wght@400;600;700&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=2"></head><body>
+<svg class="sprite" aria-hidden="true" focusable="false"><defs>
+<symbol id="u1" viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M3 8C38 3 76 2 108 5s58 4 88 1" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></symbol>
+<symbol id="sp1" viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<nav class="site-nav" aria-label="التنقل الرئيسي"><div class="wrap">
+<a class="brand" href="index.html"><bdi>Yosmo.</bdi></a>
+<div class="nav-links"><a href="index.html#services">خدماتنا</a><a href="index.html#creative">الخدمات الإبداعية</a><a href="index.html#works">أعمالنا</a><a href="gallery.html">معرض الأعمال</a><a href="index.html#packages">الباقات</a><a href="index.html#process">إزاي بنشتغل</a><a href="track.html">تابع طلبك</a></div><a class="btn btn-sm nav-cta" href="order.html" aria-current="page">اطلب موقعك</a>
+</div></nav>
+<main id="main">
+<section class="section"><div class="wrap narrow">
+<div class="sec-head"><span class="sticker"><svg aria-hidden="true"><use href="#sp1"/></svg>نموذج الطلب</span><h1 style="font-size:var(--d2)">اطلب موقعك <span class="mark">من هنا<svg aria-hidden="true" viewBox="0 0 200 12" preserveAspectRatio="none"><use href="#u1"/></svg></span></h1><p class="lead">املأ النموذج ده وهنرد عليك من جوه الموقع نفسه: بعد الإرسال هتاخد <b>كود متابعة</b> تدخل بيه تشوف حالة طلبك وتكلمنا في أي وقت. مفيش واتساب ولا إيميل، كل حاجة هنا.</p></div>
+<form id="orderForm" class="form card" novalidate>
+<div class="field"><label for="f-name">اسمك <b class="req">*</b></label><input id="f-name" type="text" maxlength="100" required autocomplete="name"></div>
+<div class="field"><label for="f-service">الخدمة اللي محتاجها <b class="req">*</b></label><select id="f-service" required>
+<option value="" selected disabled>اختار الخدمة</option>
+<option>صفحة هبوط</option><option>موقع تعريفي</option><option>متجر عرض منتجات</option><option>منصة تعليمية</option><option>تصميم جرافيكي</option><option>ترجمة وكتابة محتوى</option><option>تعليق صوتي</option><option>حاجة تانية</option>
+</select></div>
+<div class="field"><label for="f-details">تفاصيل المشروع <b class="req">*</b></label><textarea id="f-details" rows="5" maxlength="4000" required placeholder="احكيلنا عن نشاطك: بتعمل إيه، مين جمهورك، وعايز الموقع يعمل إيه بالظبط"></textarea></div>
+<div class="field"><label for="f-budget">ميزانيتك التقريبية (اختياري)</label><select id="f-budget">
+<option value="" selected>لسه مش متأكد</option>
+<option>أقل من 5,000 جنيه</option><option>من 5,000 لـ 10,000 جنيه</option><option>من 10,000 لـ 25,000 جنيه</option><option>أكتر من 25,000 جنيه</option>
+</select></div>
+<div class="field"><label for="f-links">روابط تساعدنا (اختياري)</label><textarea id="f-links" rows="2" maxlength="1000" placeholder="لينكات ملفات أو صور، أو مواقع شكلها يعجبك"></textarea></div>
+<div class="field"><label for="f-contact">وسيلة تواصل احتياطية (اختياري)</label><input id="f-contact" type="text" maxlength="120" placeholder="إيميل أو رقم تليفون، بنستخدمها بس لو حصلت مشكلة تقنية"></div>
+<div class="hp" aria-hidden="true"><label>اترك هذا الحقل فارغًا<input type="text" id="f-hp" tabindex="-1" autocomplete="off"></label></div>
+<p class="err" id="formErr" role="alert" hidden></p>
+<button class="btn btn-block" type="submit" id="submitBtn">ابعت الطلب</button>
+<p class="hint">أول ما تبعت، يظهرلك كود المتابعة فورًا. احفظه كويس لأنه طريقك الوحيد لطلبك.</p>
+</form>
+<div id="done" class="done card" hidden>
+<span class="sticker"><svg aria-hidden="true"><use href="#sp1"/></svg>تمام، طلبك وصلنا</span>
+<h2 style="font-size:var(--d3)">كود المتابعة بتاعك</h2>
+<div class="code-hero" id="codeBox" dir="ltr">—</div>
+<div class="btn-row" style="margin-top:14px"><button class="btn btn-line btn-sm" id="copyBtn" type="button">انسخ الكود</button><a class="btn btn-sm" id="trackLink" href="track.html">افتح صفحة المتابعة</a></div>
+<p class="lead" style="margin-top:16px">احتفظ بالكود ده: هو اللي هتدخل بيه تتابع حالة طلبك وتقرأ ردودنا وترد علينا. لو ضاع منك مش هتقدر توصل لطلبك.</p>
+</div>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap"><div class="fb" style="margin-top:0;border-top:0;padding-top:0"><span><bdi>Yosmo.</bdi> جميع الحقوق محفوظة 2026.</span><span>صُنع بحب في مصر</span></div></div></footer>
+<script src="orders.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+var form=document.getElementById('orderForm'),err=document.getElementById('formErr'),
+    btn=document.getElementById('submitBtn'),done=document.getElementById('done'),
+    codeBox=document.getElementById('codeBox'),trackLink=document.getElementById('trackLink'),
+    copyBtn=document.getElementById('copyBtn');
+function showErr(t){err.textContent=t;err.hidden=false;}
+form.addEventListener('submit',function(e){
+  e.preventDefault();err.hidden=true;
+  if(document.getElementById('f-hp').value)return;
+  var name=document.getElementById('f-name').value.trim(),
+      service=document.getElementById('f-service').value,
+      details=document.getElementById('f-details').value.trim(),
+      budget=document.getElementById('f-budget').value,
+      links=document.getElementById('f-links').value.trim(),
+      contact=document.getElementById('f-contact').value.trim();
+  if(name.length<2)return showErr('اكتب اسمك الأول (حرفين على الأقل).');
+  if(!service)return showErr('اختار الخدمة اللي محتاجها.');
+  if(details.length<10)return showErr('اكتب تفاصيل أكتر عن المشروع (١٠ حروف على الأقل) عشان نقدر نسعّر صح.');
+  btn.disabled=true;btn.textContent='بنبعت الطلب...';
+  YO.createOrder({name:name,service:service,details:details,budget:budget,links:links,contact:contact})
+    .then(function(code){
+      codeBox.textContent=code;
+      trackLink.href='track.html?c='+encodeURIComponent(code);
+      try{localStorage.setItem('yosmo-last-code',code);}catch(x){}
+      form.hidden=true;done.hidden=false;window.scrollTo(0,0);
+    })
+    .catch(function(){
+      btn.disabled=false;btn.textContent='ابعت الطلب';
+      showErr('حصلت مشكلة في الإرسال. اتأكد من النت وجرب تاني.');
+    });
+});
+copyBtn.addEventListener('click',function(){
+  var t=codeBox.textContent;
+  function ok(){copyBtn.textContent='اتنسخ';setTimeout(function(){copyBtn.textContent='انسخ الكود';},1600);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,ok);}
+  else{var i=document.createElement('input');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');}catch(x){}i.remove();ok();}
+});
+})();
+</script>
+</body></html>

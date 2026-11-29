@@ -1,0 +1,9 @@
+/* إعداد Firebase لطلبات Yosmo.
+   ملاحظة: مفتاح apiKey ليس سرًا في تطبيقات الويب؛ الحماية الحقيقية تأتي من
+   قواعد Firestore (firestore.rules) التي تقصر إدارة الطلبات على بريد المدير. */
+window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBVkPcAfh0UqPY604Bk-Ne62eOs4v2RypU",
+  authDomain: "algharbawy.firebaseapp.com",
+  projectId: "algharbawy",
+  appId: "1:765682449753:web:6037ec22bf458a981d2048"
+};

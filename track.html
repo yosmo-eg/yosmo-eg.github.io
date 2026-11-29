@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تابع طلبك | Yosmo</title><meta name="description" content="تابع حالة طلبك من Yosmo بكود المتابعة: شوف الطلب وصل لفين وكلمنا من جوه الموقع."><meta property="og:title" content="تابع طلبك | Yosmo"><meta property="og:description" content="شوف حالة طلبك وكلمنا من جوه الموقع بكود المتابعة."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Marhey:wght@400;600;700&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=2"></head><body>
+<svg class="sprite" aria-hidden="true" focusable="false"><defs>
+<symbol id="u1" viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M3 8C38 3 76 2 108 5s58 4 88 1" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></symbol>
+<symbol id="sp1" viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<nav class="site-nav" aria-label="التنقل الرئيسي"><div class="wrap">
+<a class="brand" href="index.html"><bdi>Yosmo.</bdi></a>
+<div class="nav-links"><a href="index.html#services">خدماتنا</a><a href="index.html#creative">الخدمات الإبداعية</a><a href="index.html#works">أعمالنا</a><a href="gallery.html">معرض الأعمال</a><a href="index.html#packages">الباقات</a><a href="index.html#process">إزاي بنشتغل</a><a href="track.html" aria-current="page">تابع طلبك</a></div><a class="btn btn-sm nav-cta" href="order.html">اطلب موقعك</a>
+</div></nav>
+<main id="main">
+<section class="section"><div class="wrap narrow">
+<div class="sec-head"><span class="sticker"><svg aria-hidden="true"><use href="#sp1"/></svg>متابعة الطلب</span><h1 style="font-size:var(--d2)">طلبك وصل <span class="mark">لفين؟<svg aria-hidden="true" viewBox="0 0 200 12" preserveAspectRatio="none"><use href="#u1"/></svg></span></h1><p class="lead">ادخل كود المتابعة اللي ظهرلك بعد ما بعت طلبك (بيبدأ بـ <bdi>YS-</bdi>) وهتشوف حالة الطلب وتكلمنا من هنا.</p></div>
+<form id="codeForm" class="codeform"><input id="codeIn" dir="ltr" placeholder="YS-XXXXXX" maxlength="12" autocomplete="off" aria-label="كود المتابعة"><button class="btn" type="submit">تابع</button></form>
+<p class="err" id="err" role="alert" hidden></p>
+<div id="orderView" hidden>
+<div class="card order-sum">
+<div class="os-row"><span>رقم الطلب</span><b dir="ltr" id="oCode"></b></div>
+<div class="os-row"><span>الخدمة</span><b id="oService"></b></div>
+<div class="os-row"><span>تاريخ الطلب</span><b id="oDate"></b></div>
+<div class="os-row"><span>الحالة</span><b id="oStatus"></b></div>
+</div>
+<ol class="timeline" id="timeline"></ol>
+<p class="cancel-note" id="cancelNote" hidden>الطلب ده اتلغى. لو عندك استفسار ابعتلنا في المحادثة تحت.</p>
+<div class="card chat">
+<h3>المحادثة معنا</h3>
+<div class="chat-log" id="chatLog"><p class="chat-empty">مفيش رسايل لسه. اسأل عن أي حاجة وهنرد عليك هنا.</p></div>
+<form id="chatForm" class="chat-form"><input id="chatIn" maxlength="1500" placeholder="اكتب رسالتك..." autocomplete="off" aria-label="رسالتك"><button class="btn btn-sm" type="submit">ابعت</button></form>
+</div>
+</div>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap"><div class="fb" style="margin-top:0;border-top:0;padding-top:0"><span><bdi>Yosmo.</bdi> جميع الحقوق محفوظة 2026.</span><span>صُنع بحب في مصر</span></div></div></footer>
+<script src="orders.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+var codeForm=document.getElementById('codeForm'),codeIn=document.getElementById('codeIn'),
+    err=document.getElementById('err'),view=document.getElementById('orderView'),
+    oCode=document.getElementById('oCode'),oService=document.getElementById('oService'),
+    oDate=document.getElementById('oDate'),oStatus=document.getElementById('oStatus'),
+    timeline=document.getElementById('timeline'),cancelNote=document.getElementById('cancelNote'),
+    chatLog=document.getElementById('chatLog'),chatForm=document.getElementById('chatForm'),
+    chatIn=document.getElementById('chatIn');
+var code='',unO=null,unM=null;
+function showErr(t){err.textContent=t;err.hidden=false;}
+function fmt(t){try{return t.toDate().toLocaleString('ar-EG',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});}catch(e){return '';}}
+function paintOrder(d){
+  oCode.textContent=code;
+  oService.textContent=d.service||'—';
+  oDate.textContent=d.createdAt?fmt(d.createdAt):'—';
+  oStatus.textContent=YO.STATUS[d.status]||d.status;
+  var idx=YO.STEPS.indexOf(d.status),cancelled=d.status==='canceled';
+  timeline.innerHTML=YO.STEP_LABELS.map(function(l,i){
+    var cls=cancelled?'':(i<idx?'done':(i===idx?'now':''));
+    return '<li class="'+cls+'"><span class="dot"></span>'+l+'</li>';
+  }).join('');
+  cancelNote.hidden=!cancelled;
+}
+function paintMsgs(snap){
+  if(snap.empty){chatLog.innerHTML='<p class="chat-empty">مفيش رسايل لسه. اسأل عن أي حاجة وهنرد عليك هنا.</p>';return;}
+  chatLog.innerHTML='';
+  snap.forEach(function(m){
+    var d=m.data(),div=document.createElement('div');
+    div.className='msg '+(d.from==='client'?'me':'them');
+    var p=document.createElement('p');p.textContent=d.text;div.appendChild(p);
+    var s=document.createElement('span');s.textContent=(d.from==='client'?'أنت':'Yosmo')+(d.createdAt?' · '+fmt(d.createdAt):'');div.appendChild(s);
+    chatLog.appendChild(div);
+  });
+  chatLog.scrollTop=chatLog.scrollHeight;
+}
+function open(c){
+  code=c;err.hidden=true;view.hidden=true;
+  if(unO){unO();unO=null;} if(unM){unM();unM=null;}
+  YO.watchOrder(code,function(snap){
+    if(!snap.exists){showErr('الكود ده مش موجود عندنا. اتأكد منه وحطه زي ما هو بالظبط.');return;}
+    view.hidden=false;paintOrder(snap.data());
+  },function(){showErr('مش قادرين نوصل للطلب دلوقتي. جرب تاني بعد شوية.');});
+  YO.watchMessages(code,paintMsgs,function(){});
+}
+codeForm.addEventListener('submit',function(e){
+  e.preventDefault();
+  var c=YO.normCode(codeIn.value);
+  if(!c||c.length<6)return showErr('اكتب كود المتابعة كامل (يبدأ بـ YS-).');
+  open(c);
+});
+chatForm.addEventListener('submit',function(e){
+  e.preventDefault();
+  var t=chatIn.value.trim();
+  if(!t||!code)return;
+  chatIn.value='';
+  YO.sendMessage(code,'client',t).catch(function(){chatIn.value=t;});
+});
+try{
+  var q=new URLSearchParams(location.search).get('c')||localStorage.getItem('yosmo-last-code')||'';
+  if(q){codeIn.value=q;open(YO.normCode(q));}
+}catch(e){}
+})();
+</script>
+</body></html>

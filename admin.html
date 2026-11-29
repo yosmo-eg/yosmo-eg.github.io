@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>لوحة الطلبات | Yosmo</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Marhey:wght@400;600;700&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=2"></head><body class="admin-body">
+<nav class="site-nav" aria-label="التنقل الرئيسي"><div class="wrap">
+<a class="brand" href="index.html"><bdi>Yosmo.</bdi></a>
+<span class="admin-tag">لوحة الطلبات</span>
+<button class="btn btn-line btn-sm nav-cta" id="signOutBtn" hidden>خروج</button>
+</div></nav>
+<main id="main">
+<section class="section" id="gate"><div class="wrap narrow">
+<div class="card gate-card">
+<h1 style="font-size:var(--d2)">لوحة طلبات Yosmo</h1>
+<p class="lead">الصفحة دي خاصة بصاحب الاستوديو. سجّل دخولك بحساب جوجل بتاعك عشان تشوف الطلبات وترد على العملاء.</p>
+<button class="btn" id="signInBtn">دخول بحساب جوجل</button>
+<p class="err" id="gateErr" role="alert" hidden></p>
+</div>
+</div></section>
+<section class="section" id="panel" hidden><div class="wrap">
+<div id="listView">
+<div class="sec-head"><span class="sticker">الطلبات</span><h2 style="font-size:var(--d2)">كل الطلبات</h2><p class="lead" id="countLine"></p></div>
+<div class="admin-list" id="ordersList"></div>
+<p class="chat-empty" id="emptyList" hidden>مفيش طلبات لسه. أول طلب يظهر هنا فور ما العميل يبعته.</p>
+</div>
+<div id="detailView" hidden>
+<button class="link-arrow back-link" id="backBtn" type="button">→ رجوع لكل الطلبات</button>
+<div class="card order-sum" style="margin-top:16px">
+<div class="os-row"><span>رقم الطلب</span><b dir="ltr" id="dCode"></b></div>
+<div class="os-row"><span>الاسم</span><b id="dName"></b></div>
+<div class="os-row"><span>الخدمة</span><b id="dService"></b></div>
+<div class="os-row"><span>الميزانية</span><b id="dBudget"></b></div>
+<div class="os-row"><span>تاريخ الطلب</span><b id="dDate"></b></div>
+<div class="os-row"><span>تواصل احتياطي</span><b id="dContact"></b></div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>تفاصيل المشروع</h3>
+<p class="pre-wrap" id="dDetails"></p>
+<div id="dLinksWrap" hidden><h3 style="margin-top:14px">روابط العميل</h3><p class="pre-wrap" id="dLinks" dir="auto"></p></div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>حالة الطلب</h3>
+<div class="status-row"><select id="statusSel" aria-label="حالة الطلب">
+<option value="new">طلب جديد</option><option value="reviewing">قيد المراجعة</option>
+<option value="agreed">تم الاتفاق</option><option value="building">قيد التنفيذ</option>
+<option value="done">تم التسليم</option><option value="canceled">ملغي</option>
+</select><button class="btn btn-sm" id="statusBtn">احفظ الحالة</button><span class="hint" id="statusMsg"></span></div>
+</div>
+<div class="card chat" style="margin-top:16px">
+<h3>المحادثة مع العميل</h3>
+<div class="chat-log" id="chatLog"><p class="chat-empty">مفيش رسايل لسه.</p></div>
+<form id="chatForm" class="chat-form"><input id="chatIn" maxlength="1500" placeholder="اكتب ردك للعميل..." autocomplete="off" aria-label="ردك"><button class="btn btn-sm" type="submit">ابعت</button></form>
+</div>
+</div>
+</div></section>
+</main>
+<script src="orders.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+var gateSec=document.getElementById('gate'),
+    signInBtn=document.getElementById('signInBtn'),signOutBtn=document.getElementById('signOutBtn'),
+    gateErr=document.getElementById('gateErr'),panel=document.getElementById('panel'),
+    listView=document.getElementById('listView'),detailView=document.getElementById('detailView'),
+    ordersList=document.getElementById('ordersList'),emptyList=document.getElementById('emptyList'),
+    countLine=document.getElementById('countLine'),backBtn=document.getElementById('backBtn'),
+    statusSel=document.getElementById('statusSel'),statusBtn=document.getElementById('statusBtn'),
+    statusMsg=document.getElementById('statusMsg'),chatLog=document.getElementById('chatLog'),
+    chatForm=document.getElementById('chatForm'),chatIn=document.getElementById('chatIn');
+var current=null,unO=null,unM=null,orders=[];
+function fmt(t){try{return t.toDate().toLocaleString('ar-EG',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});}catch(e){return '';}}
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+signInBtn.addEventListener('click',function(){
+  signInBtn.disabled=true;
+  YO.signInGoogle().catch(function(){
+    signInBtn.disabled=false;
+    gateErr.textContent='تسجيل الدخول ما تمش. جرب تاني.';gateErr.hidden=false;
+  });
+});
+signOutBtn.addEventListener('click',function(){YO.signOut();});
+YO.onAuth(function(u){
+  if(!u){gateSec.hidden=false;panel.hidden=true;signOutBtn.hidden=true;if(unO){unO();unO=null;}return;}
+  gateSec.hidden=true;panel.hidden=false;signOutBtn.hidden=false;startList();
+});
+function startList(){
+  if(unO)return;
+  unO=YO.watchOrders(function(snap){
+    orders=[];snap.forEach(function(d){var o=d.data();o.code=d.id;orders.push(o);});
+    paintList();
+  },function(e){
+    countLine.textContent='الحساب ده مش حساب المدير، أو حصلت مشكلة في التحميل. سجّل خروج وادخل بالحساب الصح.';
+  });
+}
+function paintList(){
+  emptyList.hidden=orders.length>0;
+  countLine.textContent=orders.length?('عدد الطلبات: '+orders.length):'';
+  ordersList.innerHTML='';
+  orders.forEach(function(o){
+    var b=document.createElement('button');b.type='button';b.className='order-row';
+    b.innerHTML='<span class="or-code" dir="ltr">'+esc(o.code)+'</span>'+
+      '<span class="or-main"><b>'+esc(o.name)+'</b><span>'+esc(o.service)+(o.budget?' · '+esc(o.budget):'')+'</span></span>'+
+      '<span class="or-side"><span class="status-chip st-'+esc(o.status)+'">'+esc(YO.STATUS[o.status]||o.status)+'</span>'+
+      '<span class="or-date">'+esc(o.createdAt?fmt(o.createdAt):'')+'</span></span>';
+    b.addEventListener('click',function(){openDetail(o.code);});
+    ordersList.appendChild(b);
+  });
+}
+function openDetail(code){
+  current=code;listView.hidden=true;detailView.hidden=false;window.scrollTo(0,0);
+  if(unM){unM();unM=null;}
+  var o=orders.filter(function(x){return x.code===code;})[0]||{};
+  document.getElementById('dCode').textContent=code;
+  document.getElementById('dName').textContent=o.name||'—';
+  document.getElementById('dService').textContent=o.service||'—';
+  document.getElementById('dBudget').textContent=o.budget||'—';
+  document.getElementById('dDate').textContent=o.createdAt?fmt(o.createdAt):'—';
+  document.getElementById('dContact').textContent=o.contact||'—';
+  document.getElementById('dDetails').textContent=o.details||'';
+  var lw=document.getElementById('dLinksWrap');
+  if(o.links){lw.hidden=false;document.getElementById('dLinks').textContent=o.links;}else{lw.hidden=true;}
+  statusSel.value=o.status||'new';statusMsg.textContent='';
+  unM=YO.watchMessages(code,function(snap){
+    if(snap.empty){chatLog.innerHTML='<p class="chat-empty">مفيش رسايل لسه.</p>';return;}
+    chatLog.innerHTML='';
+    snap.forEach(function(m){
+      var d=m.data(),div=document.createElement('div');
+      div.className='msg '+(d.from==='admin'?'me':'them');
+      var p=document.createElement('p');p.textContent=d.text;div.appendChild(p);
+      var s=document.createElement('span');s.textContent=(d.from==='admin'?'أنت':'العميل')+(d.createdAt?' · '+fmt(d.createdAt):'');div.appendChild(s);
+      chatLog.appendChild(div);
+    });
+    chatLog.scrollTop=chatLog.scrollHeight;
+  });
+}
+backBtn.addEventListener('click',function(){
+  detailView.hidden=true;listView.hidden=false;current=null;
+  if(unM){unM();unM=null;}
+});
+statusBtn.addEventListener('click',function(){
+  if(!current)return;
+  statusBtn.disabled=true;
+  YO.setStatus(current,statusSel.value).then(function(){
+    statusBtn.disabled=false;statusMsg.textContent='اتحفظت.';
+    setTimeout(function(){statusMsg.textContent='';},2000);
+  },function(){statusBtn.disabled=false;statusMsg.textContent='حصلت مشكلة. جرب تاني.';});
+});
+chatForm.addEventListener('submit',function(e){
+  e.preventDefault();
+  var t=chatIn.value.trim();
+  if(!t||!current)return;
+  chatIn.value='';
+  YO.sendMessage(current,'admin',t).catch(function(){chatIn.value=t;});
+});
+})();
+</script>
+</body></html>
