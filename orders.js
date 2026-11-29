@@ -60,7 +60,7 @@ function createOrder(d) {
     if (!ok) throw new Error('load');
     var ref = db.collection('yosmoOrders').doc(newCode());
     return ref.create({
-      name: d.name, service: d.service, details: d.details,
+      name: d.name, serviceType: d.service, details: d.details,
       budget: d.budget || '', links: d.links || '', contact: d.contact || '',
       status: 'new', createdAt: ts()
     }).then(function () { return ref.id; }, function (e) {

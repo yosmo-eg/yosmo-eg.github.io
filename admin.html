@@ -94,7 +94,7 @@ function paintList(){
   orders.forEach(function(o){
     var b=document.createElement('button');b.type='button';b.className='order-row';
     b.innerHTML='<span class="or-code" dir="ltr">'+esc(o.code)+'</span>'+
-      '<span class="or-main"><b>'+esc(o.name)+'</b><span>'+esc(o.service)+(o.budget?' · '+esc(o.budget):'')+'</span></span>'+
+      '<span class="or-main"><b>'+esc(o.name)+'</b><span>'+esc(o.serviceType)+(o.budget?' · '+esc(o.budget):'')+'</span></span>'+
       '<span class="or-side"><span class="status-chip st-'+esc(o.status)+'">'+esc(YO.STATUS[o.status]||o.status)+'</span>'+
       '<span class="or-date">'+esc(o.createdAt?fmt(o.createdAt):'')+'</span></span>';
     b.addEventListener('click',function(){openDetail(o.code);});
@@ -107,7 +107,7 @@ function openDetail(code){
   var o=orders.filter(function(x){return x.code===code;})[0]||{};
   document.getElementById('dCode').textContent=code;
   document.getElementById('dName').textContent=o.name||'—';
-  document.getElementById('dService').textContent=o.service||'—';
+  document.getElementById('dService').textContent=o.serviceType||'—';
   document.getElementById('dBudget').textContent=o.budget||'—';
   document.getElementById('dDate').textContent=o.createdAt?fmt(o.createdAt):'—';
   document.getElementById('dContact').textContent=o.contact||'—';

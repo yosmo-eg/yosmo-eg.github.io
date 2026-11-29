@@ -47,7 +47,7 @@ function showErr(t){err.textContent=t;err.hidden=false;}
 function fmt(t){try{return t.toDate().toLocaleString('ar-EG',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});}catch(e){return '';}}
 function paintOrder(d){
   oCode.textContent=code;
-  oService.textContent=d.service||'—';
+  oService.textContent=d.serviceType||'—';
   oDate.textContent=d.createdAt?fmt(d.createdAt):'—';
   oStatus.textContent=YO.STATUS[d.status]||d.status;
   var idx=YO.STEPS.indexOf(d.status),cancelled=d.status==='canceled';
