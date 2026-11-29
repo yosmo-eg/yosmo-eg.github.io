@@ -59,13 +59,13 @@ function createOrder(d) {
   return load().then(function (ok) {
     if (!ok) throw new Error('load');
     var ref = db.collection('yosmoOrders').doc(newCode());
-    return ref.create({
-      name: d.name, serviceType: d.service, details: d.details,
-      budget: d.budget || '', links: d.links || '', contact: d.contact || '',
-      status: 'new', createdAt: ts()
-    }).then(function () { return ref.id; }, function (e) {
-      if (e && e.code === 'already-exists') return createOrder(d);
-      throw e;
+    return ref.get().then(function (snap) {
+      if (snap.exists) return createOrder(d);
+      return ref.set({
+        name: d.name, serviceType: d.service, details: d.details,
+        budget: d.budget || '', links: d.links || '', contact: d.contact || '',
+        status: 'new', createdAt: ts()
+      }).then(function () { return ref.id; });
     });
   });
 }
